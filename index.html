@@ -159,7 +159,7 @@
     .nav a:not(.btn):hover { color: var(--rosa); }
     .nav .btn { display: flex; margin-top: 1rem; width: 100%; }
 
-    @media (min-width: 960px) {
+    @media (min-width: 1080px) {
       .menu-botao { display: none; }
       .nav, .topo.aberto .nav { display: block; position: static; background: none; border: 0; padding: 0; box-shadow: none; }
       .nav ul { flex-direction: row; align-items: center; gap: 1.7rem; }
@@ -363,6 +363,25 @@
     .duvidas-cta { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; color: var(--suave); }
     @media (min-width: 960px) { .duvidas-grade { grid-template-columns: .8fr 1.2fr; gap: 4rem; } }
 
+    /* INICIO-CSS-PUBLICACOES */
+    /* Publicações */
+    .pubs { display: grid; gap: 1.6rem; margin-top: 2.4rem; }
+    .pub { display: grid; grid-template-columns: 112px 1fr; gap: 1.1rem; align-items: start; text-decoration: none; color: var(--tinta); }
+    .pub-capa { display: block; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--ameixa); color: var(--papel); container-type: inline-size; }
+    .pub-capa img { width: 100%; height: 100%; object-fit: cover; }
+    .pub-capa-texto { display: flex; align-items: flex-end; height: 100%; padding: 10cqw; font-family: "Gloock", Georgia, serif; font-size: 14cqw; line-height: 1.08; }
+    .pub-data { display: block; font-size: .88rem; color: var(--vinho); }
+    .pub-titulo { display: block; font-family: "Gloock", Georgia, serif; font-size: 1.22rem; line-height: 1.25; margin-top: .15rem; }
+    .pub-resumo { display: block; color: var(--suave); font-size: .98rem; line-height: 1.5; margin-top: .4rem; }
+    .pub:hover .pub-titulo { color: var(--vinho); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .pubs-todas { margin-top: 2.2rem; }
+    @media (max-width: 479px) { .pub-resumo { display: none; } }
+    @media (min-width: 760px) {
+      .pubs { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+      .pub { grid-template-columns: 1fr; }
+    }
+    /* FIM-CSS-PUBLICACOES */
+
     /* Contato */
     .contato { background: var(--ameixa); color: var(--papel); }
     .contato-grade { display: grid; gap: 3rem; }
@@ -463,6 +482,7 @@
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#atendimento">Atendimento</a></li>
           <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="/publicacoes/">Publicações</a></li>
           <li><a href="#contato">Contato</a></li>
           <li><a class="btn btn-rosa" href="https://wa.me/5551993979393?text=Ol%C3%A1%2C%20Dra.%20Marina!%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">
             <svg class="icone-cheio" aria-hidden="true"><use href="#i-zap"/></svg> WhatsApp</a></li>
@@ -723,6 +743,34 @@
       </div>
     </section>
 
+    <!-- INICIO-PUBLICACOES -->
+    <section class="sec" id="publicacoes">
+      <div class="container">
+        <h2 class="sec-titulo">Publicações</h2>
+        <p class="sec-lead">Informações sobre os seus direitos, explicadas em linguagem simples.</p>
+        <div class="pubs">
+          <a class="pub" href="/publicacoes/fim-da-escala-6x1/">
+            <span class="pub-capa" aria-hidden="true"><span class="pub-capa-texto">Acabou a escala 6x1.</span></span>
+            <span>
+              <time class="pub-data" datetime="2026-12-15">15 de dezembro de 2026</time>
+              <span class="pub-titulo" role="heading" aria-level="3">Acabou a escala 6x1: entenda o que muda na sua rotina de trabalho</span>
+              <span class="pub-resumo">A partir de 16 de dezembro de 2026, são dois dias de descanso remunerado por semana e jornada máxima de 42 horas, sem redução do salário.</span>
+            </span>
+          </a>
+          <a class="pub" href="/publicacoes/dia-da-mulher-advogada/">
+            <span class="pub-capa" aria-hidden="true"><img src="/fotos/publicacoes/dia-da-mulher-advogada.webp" width="1080" height="1350" loading="lazy" alt=""></span>
+            <span>
+              <time class="pub-data" datetime="2026-12-15">15 de dezembro de 2026</time>
+              <span class="pub-titulo" role="heading" aria-level="3">15 de dezembro, Dia da Mulher Advogada</span>
+              <span class="pub-resumo">Uma homenagem à força, à dedicação e à coragem de todas as mulheres que escolheram a advocacia como caminho profissional.</span>
+            </span>
+          </a>
+        </div>
+        <p class="pubs-todas"><a class="btn btn-ameixa" href="/publicacoes/">Ver todas as publicações</a></p>
+      </div>
+    </section>
+    <!-- FIM-PUBLICACOES -->
+
     <section class="sec contato claro" id="contato">
       <div class="container contato-grade">
         <div>
@@ -793,6 +841,7 @@
             <li><a href="#sobre">Sobre</a></li>
             <li><a href="#atendimento">Atendimento</a></li>
             <li><a href="#duvidas">Dúvidas</a></li>
+            <li><a href="/publicacoes/">Publicações</a></li>
             <li><a href="#contato">Contato</a></li>
             <li><a href="/direito-de-familia-e-sucessoes/">Família e Sucessões</a></li>
             <li><a href="/direito-do-trabalho-e-previdenciario/">Trabalho e Previdenciário</a></li>
