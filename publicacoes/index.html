@@ -456,6 +456,14 @@
     .pub:hover .pub-titulo { color: var(--vinho); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     .pubs-todas { margin-top: 2.2rem; }
     @media (max-width: 479px) { .pub-resumo { display: none; } }
+    /* Ao clicar, a capa do cartão cresce até o lugar dela no post */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      .topo { view-transition-name: topo; }
+      ::view-transition-old(root) { animation-duration: .25s; }
+      ::view-transition-new(root) { animation-duration: .45s; }
+      ::view-transition-group(capa) { animation-duration: .7s; animation-timing-function: var(--curva); }
+    }
     @media (min-width: 760px) {
       .pubs { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
       .pub { grid-template-columns: 1fr; }
@@ -477,11 +485,43 @@
     .tempo-data { font-size: .95rem; color: var(--vinho); font-weight: 500; }
     .tempo-titulo { font-family: "Gloock", Georgia, serif; font-size: 1.3rem; line-height: 1.3; }
     .tempo-sub { font-size: 1rem; color: var(--suave); }
+    @media (prefers-reduced-motion: no-preference) {
+      .artigo-img { view-transition-name: capa; }
+      .artigo-titulo { animation: surgir .8s var(--curva) .12s both; }
+      .artigo-data { animation: surgir .8s var(--curva) .24s both; }
+      .artigo > :nth-child(-n+9):not(.artigo-img) { animation: surgir .8s var(--curva) .4s both; }
+      .pag-grade .pag-lado { animation: surgir .8s var(--curva) .5s both; }
+      .sem-troca .artigo-img { animation: capa-entra .9s var(--curva) .2s both; }
+    }
+    @keyframes capa-entra { from { opacity: 0; transform: translateY(26px) scale(.94); } to { opacity: 1; transform: none; } }
     .artigo-fim { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--linha); font-size: .95rem; color: var(--suave); }
     .artigo-botoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
     .btn-claro { border-color: var(--vinho); color: var(--vinho); }
     .btn-claro:hover { background: #fff; }
   </style>
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      if (!('onpagereveal' in window)) { raiz.classList.add('sem-troca'); return; }
+      function marcar(url) {
+        var capa = document.querySelector('a.pub[href="' + new URL(url).pathname + '"] .pub-capa');
+        var artigo = document.querySelector('.artigo-img');
+        document.querySelectorAll('a.pub .pub-capa').forEach(function (c) { c.style.viewTransitionName = ''; });
+        if (artigo) artigo.style.viewTransitionName = capa ? 'none' : '';
+        if (capa) capa.style.viewTransitionName = 'capa';
+      }
+      window.addEventListener('pageswap', function (e) {
+        if (e.viewTransition && e.activation && e.activation.entry.url) marcar(e.activation.entry.url);
+      });
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) { raiz.classList.add('sem-troca'); return; }
+        var artigo = document.querySelector('.artigo-img');
+        var de = window.navigation && navigation.activation && navigation.activation.from;
+        if (artigo) artigo.style.viewTransitionName = '';
+        else if (de && de.url) marcar(de.url);
+      });
+    })();
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">

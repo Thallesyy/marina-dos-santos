@@ -382,6 +382,14 @@
     .pub:hover .pub-titulo { color: var(--vinho); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     .pubs-todas { margin-top: 2.2rem; }
     @media (max-width: 479px) { .pub-resumo { display: none; } }
+    /* Ao clicar, a capa do cartão cresce até o lugar dela no post */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      .topo { view-transition-name: topo; }
+      ::view-transition-old(root) { animation-duration: .25s; }
+      ::view-transition-new(root) { animation-duration: .45s; }
+      ::view-transition-group(capa) { animation-duration: .7s; animation-timing-function: var(--curva); }
+    }
     @media (min-width: 760px) {
       .pubs { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
       .pub { grid-template-columns: 1fr; }
@@ -450,6 +458,31 @@
       .topo, .sit-seta, .perguntas summary .icone, .zap-flutuante, .zap-barra, .marcador::before { transition: none; }
     }
   </style>
+  <!-- INICIO-JS-PUBLICACOES -->
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      if (!('onpagereveal' in window)) { raiz.classList.add('sem-troca'); return; }
+      function marcar(url) {
+        var capa = document.querySelector('a.pub[href="' + new URL(url).pathname + '"] .pub-capa');
+        var artigo = document.querySelector('.artigo-img');
+        document.querySelectorAll('a.pub .pub-capa').forEach(function (c) { c.style.viewTransitionName = ''; });
+        if (artigo) artigo.style.viewTransitionName = capa ? 'none' : '';
+        if (capa) capa.style.viewTransitionName = 'capa';
+      }
+      window.addEventListener('pageswap', function (e) {
+        if (e.viewTransition && e.activation && e.activation.entry.url) marcar(e.activation.entry.url);
+      });
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) { raiz.classList.add('sem-troca'); return; }
+        var artigo = document.querySelector('.artigo-img');
+        var de = window.navigation && navigation.activation && navigation.activation.from;
+        if (artigo) artigo.style.viewTransitionName = '';
+        else if (de && de.url) marcar(de.url);
+      });
+    })();
+  </script>
+  <!-- FIM-JS-PUBLICACOES -->
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
